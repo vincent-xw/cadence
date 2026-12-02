@@ -1,0 +1,20 @@
+app/src/main/AndroidManifest.xml
+  h_959ffaaf5065b8 14
+app/src/main/java/com/xuewen/cadence/media/NowPlayingManager.kt
+  h_959ffaaf5065b8 64-72,82-83
+app/src/main/java/com/xuewen/cadence/ui/CadenceComponents.kt
+  h_959ffaaf5065b8 270-271
+app/src/main/java/com/xuewen/cadence/ui/CadenceScreen.kt
+  h_959ffaaf5065b8 93,205,222,347,352,362,364,389,394,492,499-505,526,585-589,592,595,597,600,605,608,619-620,623,632,638,670,679,688,690,705,755,758,762
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "05c338fca4b73b1ca76f85232ab5e1124a71e1cb",
+  "prompts": {},
+  "humans": {
+    "h_959ffaaf5065b8": {
+      "author": "vincent-xw <jiaxuewen2006@163.com>"
+    }
+  }
+}
