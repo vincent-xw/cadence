@@ -1,0 +1,18 @@
+gradle/wrapper/gradle-wrapper.properties
+  h_959ffaaf5065b8 1-7
+gradlew
+  h_959ffaaf5065b8 1-251
+gradlew.bat
+  h_959ffaaf5065b8 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "6fb45aba27e3927b0fbd58a33dda51e6ccfa199d",
+  "prompts": {},
+  "humans": {
+    "h_959ffaaf5065b8": {
+      "author": "vincent-xw <jiaxuewen2006@163.com>"
+    }
+  }
+}
