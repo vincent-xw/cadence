@@ -528,31 +528,31 @@ private fun MusicCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier
-                        .size(58.dp)
-                        .clip(RoundedCornerShape(15.dp))
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(14.dp))
                         .background(Brush.linearGradient(listOf(Color(0xFFE4434A), Color(0xFFF06A5E)))),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+                    Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
                 }
-                Spacer(Modifier.width(13.dp))
+                Spacer(Modifier.width(12.dp))
                 Column {
-                    Text("连接网易云", color = CadenceColors.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("连接网易云", color = CadenceColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     Text(
                         "授权后读取当前播放信息并控制歌曲",
                         color = CadenceColors.TextSecondary,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(top = 4.dp),
+                        fontSize = 11.sp,
+                        modifier = Modifier.padding(top = 3.dp),
                     )
                 }
             }
-            Spacer(Modifier.height(13.dp))
+            Spacer(Modifier.height(8.dp))
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
-                    .shadow(18.dp, RoundedCornerShape(17.dp), ambientColor = CadenceColors.AccentCyan.copy(alpha = 0.22f), spotColor = CadenceColors.AccentCyan.copy(alpha = 0.22f))
-                    .clip(RoundedCornerShape(17.dp))
+                    .height(44.dp)
+                    .shadow(18.dp, RoundedCornerShape(16.dp), ambientColor = CadenceColors.AccentCyan.copy(alpha = 0.22f), spotColor = CadenceColors.AccentCyan.copy(alpha = 0.22f))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(PrimaryBrush)
                     .clickable(onClick = onAuthorize),
                 contentAlignment = Alignment.Center,
@@ -560,11 +560,11 @@ private fun MusicCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.Link, contentDescription = null, tint = CadenceColors.TextOnAccent, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("立即授权", color = CadenceColors.TextOnAccent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text("立即授权", color = CadenceColors.TextOnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Row(
-                Modifier.fillMaxWidth().padding(top = 10.dp),
+                Modifier.fillMaxWidth().padding(top = 6.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -573,7 +573,7 @@ private fun MusicCard(
                 Text(
                     "将跳转至系统“通知使用权限”页面进行授权",
                     color = CadenceColors.TextMuted,
-                    fontSize = 10.sp,
+                    fontSize = 9.sp,
                     textAlign = TextAlign.Center,
                 )
             }
