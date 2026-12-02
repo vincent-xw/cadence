@@ -29,10 +29,12 @@ class ReminderPlayer(private val context: Context) : TextToSpeech.OnInitListener
     private var mediaPlayer: MediaPlayer? = null
     private var toneGenerator: ToneGenerator? = null
     private val prepared = mutableSetOf<Int>()
+    private var pendingMinutes: Set<Int> = emptySet()
     private val cacheDir = File(context.cacheDir, "reminders").apply { mkdirs() }
     private val handler = Handler(Looper.getMainLooper())
 
     fun prepare(minutes: Set<Int>) {
+        pendingMinutes = minutes
         if (tts == null) {
             tts = TextToSpeech(context.applicationContext, this)
         } else if (ready) {
@@ -53,18 +55,21 @@ class ReminderPlayer(private val context: Context) : TextToSpeech.OnInitListener
                 val file = fileFor(minute)
                 if (file.exists() && file.length() > 2_000) {
                     synchronized(prepared) { prepared.add(minute) }
+                    android.util.Log.e("CadenceReminder", "synthesized minute=$minute bytes=${file.length()}")
                 }
             }
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) = Unit
         })
+        pendingMinutes.forEach(::synthesize)
     }
 
     fun play(minute: Int, vibrate: Boolean) {
         if (vibrate) vibrate()
         val file = fileFor(minute)
         val canSpeak = synchronized(prepared) { prepared.contains(minute) } && file.exists()
+        android.util.Log.e("CadenceReminder", "play minute=$minute canSpeak=$canSpeak")
         if (canSpeak) {
             if (playFile(file)) return
         }
