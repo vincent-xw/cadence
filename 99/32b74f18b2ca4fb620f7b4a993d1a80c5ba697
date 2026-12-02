@@ -1,0 +1,16 @@
+app/src/main/java/com/xuewen/cadence/audio/ReminderPlayer.kt
+  h_959ffaaf5065b8 32,37,58,65,72
+app/src/main/java/com/xuewen/cadence/service/CadenceService.kt
+  h_959ffaaf5065b8 164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9932b74f18b2ca4fb620f7b4a993d1a80c5ba697",
+  "prompts": {},
+  "humans": {
+    "h_959ffaaf5065b8": {
+      "author": "vincent-xw <jiaxuewen2006@163.com>"
+    }
+  }
+}
