@@ -267,8 +267,8 @@ fun PrimaryActionButton(running: Boolean, onClick: () -> Unit) {
 fun AlbumArt(modifier: Modifier = Modifier) {
     Box(
         modifier
-            .size(58.dp)
-            .clip(RoundedCornerShape(15.dp))
+            .size(48.dp)
+            .clip(RoundedCornerShape(13.dp))
             .background(Brush.linearGradient(listOf(Color(0xFF35205C), Color(0xFFF18A63))))
     ) {
         Canvas(Modifier.fillMaxSize()) {

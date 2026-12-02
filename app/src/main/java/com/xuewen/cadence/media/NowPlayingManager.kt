@@ -61,11 +61,15 @@ class NowPlayingManager(private val context: Context) {
         val playbackState = active.playbackState
         val metadata = active.metadata
         val actions = playbackState?.actions ?: 0L
-        val label = try {
-            val info = context.packageManager.getApplicationInfo(session.packageName, 0)
-            context.packageManager.getApplicationLabel(info).toString()
-        } catch (_: Exception) {
-            session.packageName
+        val label = if (session.packageName == "com.netease.cloudmusic") {
+            "网易云音乐"
+        } else {
+            try {
+                val info = context.packageManager.getApplicationInfo(session.packageName, 0)
+                context.packageManager.getApplicationLabel(info).toString()
+            } catch (_: Exception) {
+                session.packageName
+            }
         }
         return NowPlaying(
             packageName = session.packageName,
@@ -75,7 +79,8 @@ class NowPlayingManager(private val context: Context) {
                 ?: metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST),
             isPlaying = playbackState?.state == PlaybackState.STATE_PLAYING,
             canPlayPause = actions and PlaybackState.ACTION_PLAY_PAUSE != 0L ||
-                actions and PlaybackState.ACTION_PLAY != 0L,
+                actions and PlaybackState.ACTION_PLAY != 0L ||
+                actions and PlaybackState.ACTION_PAUSE != 0L,
             canSkipNext = actions and PlaybackState.ACTION_SKIP_TO_NEXT != 0L,
             canSkipPrevious = actions and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L,
         )

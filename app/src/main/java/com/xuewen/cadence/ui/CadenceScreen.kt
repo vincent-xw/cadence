@@ -90,6 +90,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -201,7 +202,7 @@ fun CadenceScreen(viewModel: MainViewModel) {
                     )
                     Text("220", color = CadenceColors.TextMuted, fontSize = 12.sp)
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     MetricCard(
                         icon = Icons.Rounded.Timer,
@@ -218,7 +219,7 @@ fun CadenceScreen(viewModel: MainViewModel) {
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(4.dp))
                 MusicCard(
                     nowPlaying = nowPlaying,
                     authorized = mediaAuthorized,
@@ -343,12 +344,12 @@ private fun CadenceDialArea(bpm: Int, running: Boolean, beatPulse: Int) {
     }
 
     Box(
-        Modifier.fillMaxWidth().height(274.dp),
+        Modifier.fillMaxWidth().height(242.dp),
         contentAlignment = Alignment.Center,
     ) {
         Box(
             Modifier
-                .size(298.dp)
+                .size(266.dp)
                 .background(
                     Brush.radialGradient(
                         colors = listOf(CadenceColors.AccentCyan.copy(alpha = 0.14f), Color.Transparent),
@@ -358,9 +359,9 @@ private fun CadenceDialArea(bpm: Int, running: Boolean, beatPulse: Int) {
         Image(
             painter = painterResource(R.drawable.dial_ticks),
             contentDescription = null,
-            modifier = Modifier.size(246.dp),
+            modifier = Modifier.size(220.dp),
         )
-        androidx.compose.foundation.Canvas(Modifier.size(246.dp)) {
+        androidx.compose.foundation.Canvas(Modifier.size(220.dp)) {
             val center = Offset(size.width / 2f, size.height / 2f)
             val baseRadius = size.minDimension / 2f - 12.dp.toPx()
             if (running) {
@@ -385,12 +386,12 @@ private fun CadenceDialArea(bpm: Int, running: Boolean, beatPulse: Int) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = bpm.toString(),
-                fontSize = 96.sp,
+                fontSize = 88.sp,
                 fontWeight = FontWeight.Bold,
                 color = CadenceColors.TextPrimary,
                 letterSpacing = (-2).sp,
                 style = TextStyle(
-                    lineHeight = 100.sp,
+                    lineHeight = 92.sp,
                     shadow = Shadow(
                         color = CadenceColors.AccentCyan.copy(alpha = 0.22f),
                         blurRadius = 24f,
@@ -488,14 +489,20 @@ private fun MetricCard(
                     Text(
                         value,
                         color = CadenceColors.TextPrimary,
-                        fontSize = 22.sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                     )
                     if (live) {
                         Spacer(Modifier.width(5.dp))
                         Box(Modifier.size(5.dp).clip(CircleShape).background(CadenceColors.Success))
                         Spacer(Modifier.width(3.dp))
-                        Text("实时", color = CadenceColors.Success, fontSize = 9.sp)
+                        Text(
+                            "实时",
+                            color = CadenceColors.Success,
+                            fontSize = 8.sp,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
                     }
                 }
                 Text(label, color = CadenceColors.TextMuted, fontSize = 11.sp)
@@ -516,7 +523,7 @@ private fun MusicCard(
     onNext: () -> Unit,
     onVolumeChange: (Int) -> Unit,
 ) {
-    CadenceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(14.dp)) {
+    CadenceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(8.dp)) {
         if (!authorized) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -575,32 +582,31 @@ private fun MusicCard(
 
         val title = nowPlaying?.title?.takeIf { it.isNotBlank() }
         val artist = nowPlaying?.artist?.takeIf { it.isNotBlank() }
+        val appPrefix = when (nowPlaying?.packageName) {
+            "com.netease.cloudmusic" -> "网易云"
+            null -> null
+            else -> nowPlaying.appLabel
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             AlbumArt()
-            Spacer(Modifier.width(13.dp))
+            Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = title ?: "等待播放",
+                    text = if (appPrefix != null) "$appPrefix · ${title ?: "未知歌曲"}" else "等待播放",
                     color = CadenceColors.TextPrimary,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = artist ?: "在网易云里播放一首歌",
                     color = CadenceColors.TextSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.padding(top = 3.dp),
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                if (nowPlaying != null) {
-                    Text(
-                        text = nowPlaying.appLabel,
-                        color = CadenceColors.AccentCyan.copy(alpha = 0.8f),
-                        fontSize = 10.sp,
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
             }
             if (nowPlaying != null) {
                 Text(
@@ -610,11 +616,11 @@ private fun MusicCard(
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
-        Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.Center) {
+        Spacer(Modifier.height(2.dp))
+        Box(Modifier.fillMaxWidth().height(46.dp), contentAlignment = Alignment.Center) {
             EqualizerBars(
                 playing = nowPlaying?.isPlaying == true,
-                modifier = Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 52.dp),
+                modifier = Modifier.fillMaxWidth().height(30.dp).padding(horizontal = 48.dp),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TransportButton(
@@ -623,13 +629,13 @@ private fun MusicCard(
                     enabled = nowPlaying?.canSkipPrevious == true,
                     onClick = onPrevious,
                 )
-                Spacer(Modifier.width(26.dp))
+                Spacer(Modifier.width(22.dp))
                 PlayPauseButton(
                     playing = nowPlaying?.isPlaying == true,
                     enabled = nowPlaying?.canPlayPause == true,
                     onClick = onTogglePlay,
                 )
-                Spacer(Modifier.width(26.dp))
+                Spacer(Modifier.width(22.dp))
                 TransportButton(
                     icon = Icons.Rounded.SkipNext,
                     contentDescription = "下一首",
@@ -661,7 +667,7 @@ private fun TransportButton(
 ) {
     Box(
         Modifier
-            .size(44.dp)
+            .size(34.dp)
             .clip(CircleShape)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -670,7 +676,7 @@ private fun TransportButton(
             icon,
             contentDescription = contentDescription,
             tint = if (enabled) CadenceColors.TextPrimary else CadenceColors.TextMuted.copy(alpha = 0.45f),
-            modifier = Modifier.size(30.dp),
+            modifier = Modifier.size(24.dp),
         )
     }
 }
@@ -679,9 +685,9 @@ private fun TransportButton(
 private fun PlayPauseButton(playing: Boolean, enabled: Boolean, onClick: () -> Unit) {
     Box(
         Modifier
-            .size(56.dp)
+            .size(44.dp)
             .shadow(
-                16.dp,
+                10.dp,
                 CircleShape,
                 ambientColor = CadenceColors.AccentCyan.copy(alpha = 0.26f),
                 spotColor = CadenceColors.AccentCyan.copy(alpha = 0.26f),
@@ -696,7 +702,7 @@ private fun PlayPauseButton(playing: Boolean, enabled: Boolean, onClick: () -> U
             imageVector = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
             contentDescription = if (playing) "暂停" else "播放",
             tint = if (enabled) CadenceColors.TextPrimary else CadenceColors.TextMuted.copy(alpha = 0.5f),
-            modifier = Modifier.size(30.dp),
+            modifier = Modifier.size(24.dp),
         )
     }
 }
@@ -746,14 +752,14 @@ private fun BottomActionBar(running: Boolean, onClick: () -> Unit) {
                     1f to CadenceColors.Background,
                 )
             )
-            .padding(top = 18.dp)
+            .padding(top = 10.dp)
             .padding(horizontal = 20.dp)
             .navigationBarsPadding()
-            .padding(bottom = 10.dp)
+            .padding(bottom = 8.dp)
     ) {
         Column {
             PrimaryActionButton(running = running, onClick = onClick)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(6.dp))
             Text(
                 "节拍叠加播放，不会暂停音乐",
                 color = CadenceColors.TextMuted,
