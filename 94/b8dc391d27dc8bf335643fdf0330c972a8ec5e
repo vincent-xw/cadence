@@ -1,0 +1,14 @@
+app/src/main/java/com/xuewen/cadence/ui/CadenceScreen.kt
+  h_959ffaaf5065b8 531-532,536,538,540,544-545,549,553-555,563,567,576
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "94b8dc391d27dc8bf335643fdf0330c972a8ec5e",
+  "prompts": {},
+  "humans": {
+    "h_959ffaaf5065b8": {
+      "author": "vincent-xw <jiaxuewen2006@163.com>"
+    }
+  }
+}
