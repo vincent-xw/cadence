@@ -1,0 +1,108 @@
+.gitignore
+  h_959ffaaf5065b8 1-22
+CADENCE-design-kit/README.md
+  h_959ffaaf5065b8 1-50
+CADENCE-design-kit/backgrounds/abstract-dark.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/components/card-wave-overlay.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/components/dial-72-ticks.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/components/pulse-rings.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/card.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/glow-cyan.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/glow-lime.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/glow-stop.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/primary.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/ring.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/sheet.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/slider.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/gradients/stop.svg
+  h_959ffaaf5065b8 1
+CADENCE-design-kit/implementation/cadence_theme.dart
+  h_959ffaaf5065b8 1-60
+CADENCE-design-kit/tokens/cadence.css
+  h_959ffaaf5065b8 1-33
+CADENCE-design-kit/tokens/design-tokens.json
+  h_959ffaaf5065b8 1-171
+README.md
+  h_959ffaaf5065b8 1-37
+app/build.gradle.kts
+  h_959ffaaf5065b8 1-69
+app/proguard-rules.pro
+  h_959ffaaf5065b8 1
+app/src/main/AndroidManifest.xml
+  h_959ffaaf5065b8 1-51
+app/src/main/java/com/xuewen/cadence/MainActivity.kt
+  h_959ffaaf5065b8 1-29
+app/src/main/java/com/xuewen/cadence/MainViewModel.kt
+  h_959ffaaf5065b8 1-143
+app/src/main/java/com/xuewen/cadence/audio/ClickSound.kt
+  h_959ffaaf5065b8 1-11
+app/src/main/java/com/xuewen/cadence/audio/MetronomeEngine.kt
+  h_959ffaaf5065b8 1-185
+app/src/main/java/com/xuewen/cadence/audio/ReminderPlayer.kt
+  h_959ffaaf5065b8 1-158
+app/src/main/java/com/xuewen/cadence/data/CadenceSettings.kt
+  h_959ffaaf5065b8 1-18
+app/src/main/java/com/xuewen/cadence/data/Prefs.kt
+  h_959ffaaf5065b8 1-44
+app/src/main/java/com/xuewen/cadence/media/CadenceNotificationListener.kt
+  h_959ffaaf5065b8 1-9
+app/src/main/java/com/xuewen/cadence/media/NowPlaying.kt
+  h_959ffaaf5065b8 1-12
+app/src/main/java/com/xuewen/cadence/media/NowPlayingManager.kt
+  h_959ffaaf5065b8 1-113
+app/src/main/java/com/xuewen/cadence/service/CadenceRuntime.kt
+  h_959ffaaf5065b8 1-23
+app/src/main/java/com/xuewen/cadence/service/CadenceService.kt
+  h_959ffaaf5065b8 1-338
+app/src/main/java/com/xuewen/cadence/ui/CadenceComponents.kt
+  h_959ffaaf5065b8 1-373
+app/src/main/java/com/xuewen/cadence/ui/CadenceScreen.kt
+  h_959ffaaf5065b8 1-989
+app/src/main/java/com/xuewen/cadence/ui/theme/Color.kt
+  h_959ffaaf5065b8 1-27
+app/src/main/java/com/xuewen/cadence/ui/theme/Theme.kt
+  h_959ffaaf5065b8 1-86
+app/src/main/res/drawable/ic_launcher_foreground.xml
+  h_959ffaaf5065b8 1-19
+app/src/main/res/drawable/ic_stat_cadence.xml
+  h_959ffaaf5065b8 1-10
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+  h_959ffaaf5065b8 1-5
+app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+  h_959ffaaf5065b8 1-5
+app/src/main/res/values/colors.xml
+  h_959ffaaf5065b8 1-5
+app/src/main/res/values/strings.xml
+  h_959ffaaf5065b8 1-7
+app/src/main/res/values/themes.xml
+  h_959ffaaf5065b8 1-12
+build.gradle.kts
+  h_959ffaaf5065b8 1-5
+gradle.properties
+  h_959ffaaf5065b8 1-8
+settings.gradle.kts
+  h_959ffaaf5065b8 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "7457920e35e89e4266ea0b8bab40f9dc9dd12515",
+  "prompts": {},
+  "humans": {
+    "h_959ffaaf5065b8": {
+      "author": "vincent-xw <jiaxuewen2006@163.com>"
+    }
+  }
+}
