@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cadence</string>
+    <string name="app_subtitle">跑步节拍助手</string>
+    <string name="notification_channel_name">跑步节拍</string>
+    <string name="notification_channel_description">跑步时的节拍与提醒</string>
+</resources>

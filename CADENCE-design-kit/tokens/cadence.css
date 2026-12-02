@@ -1,0 +1,33 @@
+:root {
+  --cadence-background: #07131B;
+  --cadence-backgroundDeep: #071019;
+  --cadence-surface: #10232D;
+  --cadence-surfaceRaised: #1B333F;
+  --cadence-surfaceTeal: #143A3C;
+  --cadence-border: #304C5A;
+  --cadence-borderStrong: #526E7D;
+  --cadence-textPrimary: #F8FBFC;
+  --cadence-textSecondary: #B3C0C8;
+  --cadence-textMuted: #8398A4;
+  --cadence-textOnAccent: #07191D;
+  --cadence-accentCyan: #25F4D7;
+  --cadence-accentMint: #5EFCD1;
+  --cadence-accentLime: #B2FB8F;
+  --cadence-ringLight: #7AF4F3;
+  --cadence-quadrant: #DCF882;
+  --cadence-track: #364E5D;
+  --cadence-dangerStart: #FEA344;
+  --cadence-dangerMid: #FF835E;
+  --cadence-dangerEnd: #FD5860;
+  --cadence-success: #66F787;
+  --cadence-gradient-primary: linear-gradient(90deg, #25F4D7 0%, #5EFCD1 48%, #B2FB8F 100%);
+  --cadence-gradient-stop: linear-gradient(90deg, #FEA344 0%, #FF835E 48%, #FD5860 100%);
+  --cadence-gradient-card: linear-gradient(135deg, #1B333F 0%, #10232D 62%, #143A3C 100%);
+  --cadence-gradient-sheet: linear-gradient(180deg, #16323D 0%, #091923 100%);
+  --cadence-gradient-ring: linear-gradient(180deg, #7AF4F3 0%, #25F4D7 50%, #287C81 100%);
+  --cadence-gradient-slider: linear-gradient(90deg, #25F4D7 0%, #B2FB8F 100%);
+  --cadence-primary-glow: 0 0 24px rgba(37,244,215,.28);
+  --cadence-stop-glow: 0 0 24px rgba(253,88,96,.25);
+  --cadence-dial-glow: 0 0 20px rgba(37,244,215,.36);
+  --cadence-radius-card: 20px;
+}

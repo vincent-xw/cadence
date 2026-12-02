@@ -1,0 +1,171 @@
+{
+  "name": "CADENCE Neon Teal",
+  "version": "1.0.0",
+  "note": "Approximate sampled and normalized colors; not original editable design values.",
+  "colors": {
+    "background": "#07131B",
+    "backgroundDeep": "#071019",
+    "surface": "#10232D",
+    "surfaceRaised": "#1B333F",
+    "surfaceTeal": "#143A3C",
+    "border": "#304C5A",
+    "borderStrong": "#526E7D",
+    "textPrimary": "#F8FBFC",
+    "textSecondary": "#B3C0C8",
+    "textMuted": "#8398A4",
+    "textOnAccent": "#07191D",
+    "accentCyan": "#25F4D7",
+    "accentMint": "#5EFCD1",
+    "accentLime": "#B2FB8F",
+    "ringLight": "#7AF4F3",
+    "quadrant": "#DCF882",
+    "track": "#364E5D",
+    "dangerStart": "#FEA344",
+    "dangerMid": "#FF835E",
+    "dangerEnd": "#FD5860",
+    "success": "#66F787"
+  },
+  "gradients": {
+    "primary": {
+      "type": "linear",
+      "direction": "left-to-right",
+      "stops": [
+        [
+          0,
+          "#25F4D7"
+        ],
+        [
+          0.48,
+          "#5EFCD1"
+        ],
+        [
+          1,
+          "#B2FB8F"
+        ]
+      ]
+    },
+    "stop": {
+      "type": "linear",
+      "direction": "left-to-right",
+      "stops": [
+        [
+          0,
+          "#FEA344"
+        ],
+        [
+          0.48,
+          "#FF835E"
+        ],
+        [
+          1,
+          "#FD5860"
+        ]
+      ]
+    },
+    "card": {
+      "type": "linear",
+      "direction": "top-left-to-bottom-right",
+      "stops": [
+        [
+          0,
+          "#1B333F"
+        ],
+        [
+          0.62,
+          "#10232D"
+        ],
+        [
+          1,
+          "#143A3C"
+        ]
+      ]
+    },
+    "sheet": {
+      "type": "linear",
+      "direction": "top-to-bottom",
+      "stops": [
+        [
+          0,
+          "#16323D"
+        ],
+        [
+          1,
+          "#091923"
+        ]
+      ]
+    },
+    "ring": {
+      "type": "linear",
+      "direction": "top-to-bottom",
+      "stops": [
+        [
+          0,
+          "#7AF4F3"
+        ],
+        [
+          0.5,
+          "#25F4D7"
+        ],
+        [
+          1,
+          "#287C81"
+        ]
+      ]
+    },
+    "slider": {
+      "type": "linear",
+      "direction": "left-to-right",
+      "stops": [
+        [
+          0,
+          "#25F4D7"
+        ],
+        [
+          1,
+          "#B2FB8F"
+        ]
+      ]
+    }
+  },
+  "effects": {
+    "primaryGlow": {
+      "color": "#25F4D7",
+      "opacity": 0.28,
+      "blurDp": 24
+    },
+    "stopGlow": {
+      "color": "#FD5860",
+      "opacity": 0.25,
+      "blurDp": 24
+    },
+    "dialGlow": {
+      "color": "#25F4D7",
+      "opacity": 0.36,
+      "blurDp": 20
+    },
+    "sheetScrim": {
+      "color": "#071019",
+      "opacity": 0.66
+    },
+    "cardBorderDp": 1
+  },
+  "layoutDp": {
+    "horizontalPadding": 20,
+    "gap": 12,
+    "dialDiameter": 280,
+    "cardRadius": 20,
+    "buttonRadius": 24,
+    "buttonHeight": 64,
+    "presetHeight": 48,
+    "metricHeight": 88
+  },
+  "animation": {
+    "beatIntervalMs": "60000 / bpm",
+    "pulseScaleFrom": 1,
+    "pulseScaleTo": 1.12,
+    "pulseOpacityFrom": 0.42,
+    "pulseOpacityTo": 0,
+    "numberScalePeak": 1.025,
+    "idleBreathMs": 2400
+  }
+}

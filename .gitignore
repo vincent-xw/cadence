@@ -1,0 +1,22 @@
+# Gradle / build outputs
+.gradle/
+.gradle-home/
+.kotlin/
+build/
+app/build/
+captures/
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+.DS_Store
+
+# Local runtime / emulator scratch
+.android/
+.tmp/
+
+# Local signing material (debug keystore is machine-local)
+debug.keystore
+*.jks
+*.keystore
