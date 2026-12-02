@@ -55,7 +55,6 @@ class ReminderPlayer(private val context: Context) : TextToSpeech.OnInitListener
                 val file = fileFor(minute)
                 if (file.exists() && file.length() > 2_000) {
                     synchronized(prepared) { prepared.add(minute) }
-                    android.util.Log.e("CadenceReminder", "synthesized minute=$minute bytes=${file.length()}")
                 }
             }
 
@@ -69,7 +68,6 @@ class ReminderPlayer(private val context: Context) : TextToSpeech.OnInitListener
         if (vibrate) vibrate()
         val file = fileFor(minute)
         val canSpeak = synchronized(prepared) { prepared.contains(minute) } && file.exists()
-        android.util.Log.e("CadenceReminder", "play minute=$minute canSpeak=$canSpeak")
         if (canSpeak) {
             if (playFile(file)) return
         }

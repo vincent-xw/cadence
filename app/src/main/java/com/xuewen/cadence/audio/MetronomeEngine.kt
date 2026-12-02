@@ -40,7 +40,6 @@ class MetronomeEngine {
         track = nextTrack
         nextTrack.setVolume(this.volume)
         nextTrack.play()
-        Log.e(TAG, "start bpm=${bpm} frames=${nextTrack.bufferSizeInFrames} playState=${nextTrack.playState} volume=$volume")
     }
 
     fun update(bpm: Int, sound: ClickSound, accent: Boolean, volume: Float) {
@@ -112,17 +111,14 @@ class MetronomeEngine {
             built.release()
             return null
         }
-        Log.e(TAG, "AudioTrack initialized state=${built.state} frames=${built.bufferSizeInFrames} bytes=${pattern.size * 2}")
 
         val written = built.write(pattern, 0, pattern.size)
-        Log.e(TAG, "buildTrack bpm=${params.bpm} pattern=${pattern.size} frames=${built.bufferSizeInFrames} written=$written state=${built.state}")
         if (written <= 0) {
             built.release()
             return null
         }
         try {
             built.setLoopPoints(0, pattern.size, -1)
-            Log.e(TAG, "setLoopPoints ok end=${pattern.size}")
         } catch (e: IllegalArgumentException) {
             Log.e(TAG, "setLoopPoints failed end=${pattern.size} frames=${built.bufferSizeInFrames}", e)
             built.release()

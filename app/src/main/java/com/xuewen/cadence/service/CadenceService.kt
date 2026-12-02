@@ -161,7 +161,6 @@ class CadenceService : Service() {
     private fun checkReminders(elapsedSec: Long) {
         reminderMinutes.sorted().forEach { minute ->
             if (elapsedSec >= minute * 60L && firedReminders.add(minute)) {
-                android.util.Log.e("CadenceReminder", "fire minute=$minute elapsed=$elapsedSec")
                 CadenceRuntime.reminderFlash.value = minute
                 reminderPlayer.play(minute, vibrationEnabled)
                 updateNotification(currentBpm, elapsedSec)
